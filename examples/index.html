@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three host-style examples</title>
+<meta name="description" content="Three clickable homepage examples for a private host with 15 apartments in Curaçao to rent by the night or sell. Compare a clean booking-site layout, a yellow handwritten letter from the host, and a street of colourful gabled houses, then open each one full size. Website mockups, design options, style chooser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:#fff;color:#17262a;font:17px/1.55 Figtree,system-ui,sans-serif}
+nav{display:flex;gap:4px;padding:6px max(10px,3vw);background:#17262a;overflow-x:auto;flex:none}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}
+nav a[aria-current]{background:#fff;color:#17262a}
+:focus-visible{outline:3px solid #e0457b;outline-offset:2px}
+iframe{flex:1;width:100%;border:0}[hidden]{display:none!important}
+main{flex:1;overflow:auto;padding:40px max(16px,calc((100% - 1320px)/2),4vw) 56px}
+h1{margin:0;font-size:clamp(32px,4vw,50px);line-height:1.05;letter-spacing:-.02em}main>p{max-width:66ch;margin:14px 0 34px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.g a{display:block;color:inherit;text-decoration:none}.g img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 6px 26px #17262a33}
+.g h2{margin:18px 0 6px;font-size:25px;line-height:1.15}.g p{margin:0 0 8px}.g b.o{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:8px 20px;border-radius:10px;background:#17262a;color:#fff}
+@media(max-width:820px){.g{grid-template-columns:minmax(0,1fr);gap:44px}nav a{padding:4px 12px}}
+@media(max-width:480px){nav .w{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}nav a{position:relative;flex:1;justify-content:center}}
+</style></head><body>
+<nav aria-label="Examples"><a href="#compare">Compare</a><a href="#a"><span class="w">Example&nbsp;</span>A</a><a href="#b"><span class="w">Example&nbsp;</span>B</a><a href="#c"><span class="w">Example&nbsp;</span>C</a></nav>
+<main id="cmp"><h1>Which one feels like you?</h1><p>Each example has the same 15 apartments, to stay in or to buy, and one person behind them. Open one and try it: switch between staying and buying, then click an apartment. The apartment photos are samples, and dashed underlines mark what you still need to fill in.</p>
+<div class="g">
+<a href="#a"><img src="images/preview-a.webp" alt="Example A: white booking page with a large bay photo and a date search"><h2>A. The booking site</h2><p>Closest to Airbnb. Dates and guests come first, then rows of apartments. Guests will know how it works right away.</p><p><b>Choose it if</b> nightly stays are the main business.</p><b class="o">Open example A</b></a>
+<a href="#b"><img src="images/preview-b.webp" alt="Example B: yellow page with a handwritten-style letter and holiday photos"><h2>B. A letter from you</h2><p>The most personal one. You welcome people in your own words, with holiday snapshots and your favourite places.</p><p><b>Choose it if</b> you want guests to trust the person first.</p><b class="o">Open example B</b></a>
+<a href="#c"><img src="images/preview-c.webp" alt="Example C: colourful gabled houses against a blue sky"><h2>C. Your little street</h2><p>Every apartment is a painted house, like the ones in Willemstad. One door is for staying, the other for buying.</p><p><b>Choose it if</b> you want to be remembered, and renting and selling matter equally.</p><b class="o">Open example C</b></a>
+</div></main><iframe id="view" title="Example" hidden></iframe>
+<script>{
+const cmp=document.getElementById('cmp'),v=document.getElementById('view');
+const go=()=>{const k=location.hash.slice(1),on=/^[abc]$/.test(k);cmp.hidden=on;v.hidden=!on;
+if(on&&v.dataset.k!==k){v.dataset.k=k;v.title='Example '+k.toUpperCase();v.src=k+'.html'}
+document.querySelectorAll('nav a').forEach(a=>a.hash===(on?'#'+k:'#compare')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+addEventListener('hashchange',go);go()}</script></body></html>

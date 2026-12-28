@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Example B: letter from the host</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap"><link rel="stylesheet" href="core.css">
+<style>
+:root{--bg:#ffc93d;--ink:#1c2459;--head:'Shantell Sans',cursive;--body:Figtree,system-ui,sans-serif;--go:#2438b8;--goink:#fff;--track:#e4e8fb;--on:#2438b8;--onink:#fff;--focus:#c2185b;--r:99px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-family:var(--head);font-weight:700}
+header a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}header .logo{font-size:24px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:16px 72px}
+.letter{padding:clamp(24px,3.6vw,48px);background:#fff;border-radius:6px;box-shadow:0 14px 36px #7a540033;rotate:-1deg}
+.letter h1{font-size:clamp(36px,4.4vw,58px);font-weight:800}
+.letter p{margin-block:18px;font-size:18px;max-width:54ch}
+.sign{display:flex;align-items:center;gap:14px;font-family:var(--head);font-weight:700;font-size:24px;margin-top:22px}
+.pile{position:relative;height:clamp(400px,42vw,570px)}
+.pile img{position:absolute;border:10px solid #fff;border-radius:4px;box-shadow:0 12px 30px #7a540040;object-fit:cover}
+.pile img:nth-child(1){width:74%;height:58%;right:0;top:0;rotate:2.5deg}.pile img:nth-child(2){width:54%;height:46%;left:0;bottom:2%;rotate:-4deg}.pile img:nth-child(3){width:42%;height:42%;right:2%;bottom:0;rotate:5deg}
+.list{padding-block:72px;background:#fff}
+h2{font-size:clamp(32px,3.6vw,46px);font-weight:800}
+.lead{max-width:62ch;margin-top:12px}
+#homes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:36px}
+.home{display:block;padding:12px 12px 18px;border:0;border-radius:4px;background:#fff;box-shadow:0 4px 20px #1c245930;text-align:left;transition:rotate .25s,translate .25s}
+.home:nth-child(3n+1){rotate:-1.2deg}.home:nth-child(3n){rotate:1.1deg}.home:hover{rotate:0deg;translate:0 -4px}
+.home img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.home b{display:block;margin:14px 6px 2px;font:700 25px/1.2 var(--head)}.home span{margin-inline:6px}.home u{display:block;margin:10px 6px 0;font-weight:700;color:#2438b8;text-underline-offset:4px}
+.tips{padding-block:72px;background:#2438b8;color:#fff}
+.tips ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:32px 0 0}
+.tips img{width:100%;height:240px;object-fit:cover;border-radius:6px}.tips h3{margin:14px 0 4px;font-size:23px}
+.how{padding-block:72px}
+ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:28px 0 36px;padding:0;list-style:none}
+ol h3{font-size:25px;margin-bottom:6px}
+footer{padding-block:28px 40px;background:#1c2459;color:#fff}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:36px}#homes,.tips ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){header{font-size:15px}header .logo{font-size:17px;white-space:nowrap}header nav a:first-child{display:none}.switch{display:grid;border-radius:26px}.pile{height:350px}#homes,.tips ul,ol{grid-template-columns:minmax(0,1fr)}.hero{padding-block:4px 48px}}
+</style></head><body>
+<header class="wrap" id="top"><a class="logo" href="#top"><span>At <span class="ph">your name</span>'s place</span></a><nav style="display:flex;gap:24px"><a href="#tips">My island</a><a href="#list">Apartments</a></nav></header>
+<main><section class="hero wrap"><div class="letter"><h1>Bon bini! Come and stay with me.</h1><p>I'm <span class="ph">your name</span>, and I have 15 apartments here in Curaçao. You can book one for a few nights. And if you'd rather not leave, you can ask me about buying one.</p><p>So tell me, what brings you here?</p>
+<div class="switch" role="group" aria-label="Stay or buy"><button data-set="stay">I'm coming to stay</button><button data-set="buy">I'd like to buy</button></div>
+<div class="sign"><span class="me">Your photo</span><span class="ph">Your name</span></div></div>
+<div class="pile"><img src="images/playa-lagun.webp" alt="Turquoise bay and cliffs at Playa Lagun"><img src="images/06-1.webp" alt="Sample photo: courtyard pool"><img src="images/12-2-sm.webp" alt="Sample photo: wooden table and plants"></div></section>
+<section class="list wrap" id="list"><h2 data-stay="Pick a place to sleep" data-buy="Find one to keep"></h2><p class="lead" data-stay="Open an apartment, choose your nights and send me a message. I'll write back myself." data-buy="Open an apartment and ask me anything: the price, the paperwork, or a time to come and see it."></p><div id="homes"></div></section>
+<section class="tips wrap" id="tips"><h2>Places to see while you're here</h2><ul id="isl"></ul></section>
+<section class="how wrap"><h2 data-stay="How staying works" data-buy="How buying works"></h2>
+<ol data-only="stay"><li><h3>Pick your nights</h3>Choose an apartment, your dates and how many of you are coming.</li><li><h3>Send me a message</h3>It's already written for you. Just press send.</li><li><h3>I'll confirm</h3>I check the dates and tell you the price before you decide.</li></ol>
+<ol data-only="buy"><li><h3>Ask about one</h3>Tell me which apartment you like and what you want to know.</li><li><h3>Come and see it</h3>We agree on a time that suits you.</li><li><h3>Take your time</h3>Have a local notary or adviser check the purchase before you commit.</li></ol>
+<a class="btn" href="#list">Choose an apartment</a></section></main>
+<footer class="wrap"><p class="credits"></p></footer>
+<script src="core.js"></script><script>{
+$('#isl').innerHTML=[['grote-knip','Grote Knip','A wide sandy bay in the west of the island.'],['playa-lagun-beach','Playa Lagun','A small beach tucked between two cliffs.'],['queen-emma','Queen Emma Bridge','The floating footbridge in Willemstad.'],['jan-thiel','Jan Thiel','Beach and sea on the southeast side.']].map(([f,t,d])=>`<li><img src="images/${f}-sm.webp" alt="${t}, Curaçao" loading="lazy"><h3>${t}</h3>${d}</li>`).join('');
+start(a=>`<button class="home" data-open="${a.id}"><img src="${a.photos[0]}" alt="Sample photo" loading="lazy"><b>${a.name}</b><span class="ph" data-stay="Price per night to be added" data-buy="Asking price to be added"></span><u data-stay="Stay here" data-buy="Ask about this one"></u></button>`)}</script></body></html>

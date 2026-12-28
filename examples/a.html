@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Example A: booking site</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap"><link rel="stylesheet" href="core.css">
+<style>
+:root{--bg:#fff;--ink:#17262a;--head:Figtree,system-ui,sans-serif;--body:Figtree,system-ui,sans-serif;--go:#00747b;--goink:#fff;--track:#e9f0f0;--on:#17262a;--onink:#fff;--focus:#d8385e;--r:12px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;background:#fff;box-shadow:0 1px 0 #dfe6e6}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;line-height:1.2}
+.top{padding-block:24px 0}
+.top h1{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.mosaic{display:grid;grid-template:repeat(2,clamp(130px,25vh,230px))/2fr 1fr 1fr;gap:8px;border-radius:22px;overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:cover}.mosaic img:first-child{grid-row:span 2}
+.find{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;width:min(860px,94%);margin:-38px auto 0;padding:8px;border-radius:99px;background:#fff;box-shadow:0 8px 34px #17262a33}
+.find label{padding:6px 24px;font-size:14px;font-weight:700;border-right:1px solid #dfe6e6}
+.find input,.find select{display:block;width:100%;min-height:32px;padding:0;border:0;background:none;font-size:16px;font-weight:500}
+.find .btn{border-radius:99px;min-height:56px;margin-left:8px}
+.find.buy{grid-template-columns:1fr auto;padding-left:28px}
+[hidden]{display:none!important}
+.host{display:flex;align-items:center;gap:18px;margin-block:44px 36px;flex-wrap:wrap}
+.host p{flex:1 1 300px;max-width:62ch}
+h2{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.015em}
+#homes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 20px;margin-top:22px}
+.home{display:grid;gap:2px;padding:0;border:0;background:none;text-align:left;font-size:16px;line-height:1.45;align-content:start}
+.home img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;margin-bottom:8px;transition:filter .2s}
+.home:hover img{filter:brightness(.9)}.home b{font-size:18px}.home small{font-size:15px;color:#526166}
+.isl{margin-top:72px;padding-block:56px;background:#d9f1ee}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:22px;padding-bottom:10px}
+figure{flex:0 0 min(300px,78%);margin:0;scroll-snap-align:start}figure img{width:100%;height:220px;object-fit:cover;border-radius:16px}figcaption{padding-top:8px;font-weight:700}
+.ask{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px}
+.card{display:grid;justify-items:center;gap:10px;padding:32px 20px;border-radius:24px;box-shadow:0 8px 34px #17262a26;text-align:center;font-weight:800;font-size:24px}
+.ask div p{max-width:60ch;margin-block:14px 22px}
+footer{padding-block:28px 40px;background:#17262a;color:#fff}
+@media(max-width:1050px){#homes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){header .me{display:none}.brand{font-size:16px}.switch button{padding:6px 14px}.mosaic{grid-template:260px 110px/1fr 1fr}.mosaic img:first-child{grid-column:span 2;grid-row:auto}.mosaic img:nth-child(n+4){display:none}.find{grid-template-columns:1fr 1fr;border-radius:22px;padding:12px;gap:8px}.find label{padding:6px 8px;border:0}.find label:nth-child(3),.find .btn{grid-column:span 2;margin:0}.find.buy{grid-template-columns:1fr;padding:16px}.find.buy .btn{grid-column:auto}#homes{grid-template-columns:minmax(0,1fr)}.home img{aspect-ratio:4/3}.ask{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="wrap"><a class="brand" href="#top"><span class="me" style="--s:48px">You</span><span><span class="ph">Your name</span> in Curaçao</span></a>
+<div class="switch" role="group" aria-label="Stay or buy"><button data-set="stay">Stay</button><button data-set="buy">Buy</button></div></header>
+<main id="top"><section class="top wrap"><h1 data-stay="Stay in one of my 15 apartments in Curaçao" data-buy="Buy one of my 15 apartments in Curaçao"></h1>
+<div class="mosaic"><img src="images/playa-lagun.webp" alt="Turquoise bay and cliffs at Playa Lagun"><img src="images/06-1.webp" alt="Sample photo: courtyard pool"><img src="images/07-1.webp" alt="Sample photo: living room"><img src="images/12-2-sm.webp" alt="Sample photo: wooden table and plants"><img src="images/08-1.webp" alt="Sample photo: bedroom"></div>
+<div class="find" data-only="stay"><label>Check-in<input type="date" id="f-from" data-trip="from"></label><label>Check-out<input type="date" id="f-to" data-trip="to"></label><label>Guests<select id="f-guests" data-trip="guests"></select></label><a class="btn" href="#list">See apartments</a></div>
+<div class="find buy" data-only="buy"><b>Like one? Ask me for the price and a viewing.</b><a class="btn" href="#list">See apartments</a></div></section>
+<section class="wrap" id="list"><div class="host"><span class="me">Your photo</span><p><b>Hosted by <span class="ph">Your name</span>.</b> You deal with me directly, whether you want a few nights by the sea or an apartment of your own.</p></div>
+<h2 data-stay="Choose your apartment" data-buy="Apartments for sale"></h2><div id="homes"></div></section>
+<section class="isl wrap"><h2>While you're on the island</h2><div class="row" id="isl"></div></section>
+<section class="ask wrap"><div class="card"><span class="me" style="--s:128px">Your photo</span><span class="ph">Your name</span><span style="font-size:16px;font-weight:500" data-stay="Your host" data-buy="Owner"></span></div><div><h2>Questions? Ask me.</h2><p>A few lines about you go here: who you are, how you ended up with these apartments, and which languages you speak.</p><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">Message me on WhatsApp</a></div></section></main>
+<footer class="wrap"><p class="credits"></p></footer>
+<script src="core.js"></script><script>{
+$('#isl').innerHTML=[['grote-knip','Grote Knip'],['playa-lagun-beach','Playa Lagun'],['handelskade','Handelskade, Willemstad'],['jan-thiel','Jan Thiel'],['cas-abao','Cas Abao'],['playa-kalki','Playa Kalki']].map(([f,t])=>`<figure><img src="images/${f}-sm.webp" alt="${t}, Curaçao" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+start(a=>`<button class="home" data-open="${a.id}"><img src="${a.photos[0]}" alt="Sample photo" loading="lazy"><b>${a.name}</b><small>Location and beds to be added</small><span><span class="ph" data-stay="Price" data-buy="Asking price"></span><span data-stay=" per night" data-buy=""></span></span></button>`)}</script></body></html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Example C: my little street</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Outfit:wght@400;500;700&display=swap"><link rel="stylesheet" href="core.css">
+<style>
+:root{--bg:#a9dcee;--ink:#12303d;--head:'Chelsea Market',Outfit,cursive;--body:Outfit,system-ui,sans-serif;--go:#12303d;--goink:#fff;--track:#ffffffb0;--on:#12303d;--onink:#fff;--focus:#12303d;--r:8px;--dr:10px}
+h1,h2,h3{font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px}
+header a{font:400 22px/1.2 var(--head);text-decoration:none}
+.hero{padding-top:12px;text-align:center}
+.hero h1{font-size:clamp(34px,4.6vw,60px)}.hero>p{margin:12px auto 26px;max-width:56ch;font-size:18px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1040px;margin-inline:auto}
+.house{position:relative;display:flex;flex-direction:column;padding:0;border:0;background:none;text-align:center;color:var(--ink);text-decoration:none}
+.house svg{display:block;width:100%;height:var(--g,84px);margin-bottom:-1px;overflow:visible}
+.house .wall{flex:1;padding:0 9% 20px;background:var(--c)}
+.house img{width:100%;object-fit:cover;border:7px solid #fff;border-radius:3px}
+.doors .wall{padding-bottom:0}.doors img{height:clamp(170px,30vh,300px)}
+.doors h2{padding:4px 0 14px;font-size:clamp(23px,3vw,38px)}
+.doors .btn{margin:18px 0 0;border-radius:8px 8px 0 0;min-height:64px;width:min(100%,280px);font-size:18px;border:6px solid #fff;border-bottom:0}
+.house:hover img{filter:brightness(1.06)}
+.street{height:22px;background:#12303d}
+.list{padding-block:64px 0;background:#fdf6e6}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.list h2,.isl h2,.own h2{font-size:clamp(30px,3.6vw,46px)}.list .switch{--track:#dcebee}
+#homes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 0;margin-top:36px}
+#homes .house{--g:54px;border-bottom:12px solid #12303d}
+#homes img{aspect-ratio:1/1.05}
+#homes b{display:block;font:400 21px/1.2 var(--head);padding-bottom:12px}
+#homes small{display:block;font-size:15px;margin-top:12px;line-height:1.4}
+#homes i{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;padding:6px 18px;border-radius:8px;background:#12303d;color:#fff;font-style:normal;font-weight:700}
+.own{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;padding-block:72px;background:#fdf6e6}
+.own p{max-width:58ch;margin-block:12px 22px}.own .me{--track:#f7a7a0}
+.isl{position:relative;display:grid;align-items:end;min-height:min(74vh,620px);background:url(images/playa-lagun.webp) center/cover}
+.isl div{justify-self:start;max-width:520px;margin-block:40px;padding:26px 28px;border-radius:10px;background:#fff}.isl p{margin-top:10px}
+footer{padding-block:28px 40px;background:#12303d;color:#fff}
+@media(max-width:1000px){#homes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){header a:first-child{font-size:19px}header a:last-child{font-size:16px!important;white-space:nowrap}.doors .wall{padding-inline:6%}.doors .btn{padding:8px;font-size:16px}.doors .house{--g:50px}.doors img{height:180px}#homes{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}#homes .house:last-child{grid-column:span 2}#homes .house:last-child img{aspect-ratio:2/1}#homes b{font-size:18px}#homes i{padding-inline:12px}.own{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style></head><body>
+<header class="wrap" id="top"><a href="#top"><span class="ph">Your name</span>'s street</a><a href="#list" style="font:700 17px var(--body);min-height:44px;display:inline-flex;align-items:center">All 15 apartments</a></header>
+<main><section class="hero wrap"><h1>Which door is yours?</h1><p>I have 15 apartments in Curaçao. Sleep in one for a few nights, or make one your own.</p><div class="doors" id="doors"></div></section><div class="street"></div>
+<section class="list wrap" id="list"><div class="bar"><h2 data-stay="Which one will you sleep in?" data-buy="Which one will you make your own?"></h2><div class="switch" role="group" aria-label="Stay or buy"><button data-set="stay">Stay</button><button data-set="buy">Buy</button></div></div><div id="homes"></div></section>
+<section class="own wrap"><span class="me" style="--s:clamp(140px,18vw,220px);font-size:17px">Your photo</span><div><h2>Hi, I'm <span class="ph">your name</span></h2><p>These are my apartments, so you talk to me and nobody else. A few lines about you go here: where you are from, what you love about the island, and how guests can reach you.</p><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">Say hello on WhatsApp</a></div></section>
+<section class="isl wrap"><div><h2>And outside the door?</h2><p>Small bays, warm water and the painted houses of Willemstad. This is Playa Lagun, in the west of the island.</p></div></section></main>
+<footer class="wrap"><p class="credits"></p></footer>
+<script src="core.js"></script><script>{
+// Gable outlines, like the merchant houses on the Handelskade
+const G=['M0 100V72H12C12 48 30 50 32 30C34 12 42 4 50 4C58 4 66 12 68 30C70 50 88 48 88 72H100V100Z','M0 100V76H14V54H27V32H39V8H61V32H73V54H86V76H100V100Z','M0 100V78L50 6L100 78V100Z'];
+const C=['#f7a7a0','#ffd166','#8fd3c1','#f6b27a','#c3b5ea'];
+const gable=(i,c)=>`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${G[i%3]}" fill="${c}"/><path d="${G[i%3].replace(/V100Z$/,'').replace('M0 100V','M0 ')}" fill="none" stroke="#fff" stroke-width="6" vector-effect="non-scaling-stroke"/></svg>`;
+$('#doors').innerHTML=[['stay','Stay a few nights','14-1','Come in','bedroom with a view',0,'#f7a7a0'],['buy','Make it yours','06-1','Look around','courtyard pool',1,'#ffd166']].map(([m,t,f,b,d,g,c])=>`<a class="house" href="#list" data-set="${m}" style="--c:${c}">${gable(g,c)}<div class="wall"><h2>${t}</h2><img src="images/${f}.webp" alt="Sample photo: ${d}"><span class="btn">${b}</span></div></a>`).join('');
+start((a,i)=>`<button class="house" data-open="${a.id}" style="--c:${C[(i+(i/5|0)*2)%5]}">${gable(i,C[(i+(i/5|0)*2)%5])}<div class="wall"><b>${a.name}</b><img src="${a.photos[0]}" alt="Sample photo" loading="lazy"><small><span class="ph" data-stay="Night price to be added" data-buy="Sale price to be added"></span></small><i data-stay="Stay here" data-buy="Ask me"></i></div></button>`);}</script></body></html>
