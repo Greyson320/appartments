@@ -2,19 +2,23 @@
 import { apartments } from '../data/apartments.js';
 import { places } from '../data/texts.js';
 import { credits } from '../data/photo-credits.js';
-import { $, $$, t, tr, esc, icon, known, money, badge, sample, photo, tbc, amenity, aptName, card, getLang } from './ui.js';
-import { drawForm, waButton, waNote } from './contact.js';
+import { $, $$, t, tr, esc, icon, known, badges, sample, photo, tbc, amenity, aptName, card, getLang, getMode, offered, priceHtml } from './ui.js';
+import { drawForm, waButton, waNote, tripFields } from './contact.js';
 
 export const placeImg = (p, sizes) => `<img src="images/curacao/${p.img}.webp" srcset="images/curacao/${p.img}-sm.webp 960w, images/curacao/${p.img}.webp 1920w" sizes="${sizes}" loading="lazy" alt="${esc(p[getLang()][1])}, Curaçao">`;
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+export let page = null; // the apartment and choice on screen
+
 export function apartmentPage(box, a) {
-  const i = apartments.indexOf(a), n = apartments.length, at = k => apartments[(i + k + n) % n], ph = a.photos;
+  // Show it for sale if it is not offered for stays, and the other way round.
+  const both = offered(a, 'stay') && offered(a, 'buy'), m = offered(a) ? getMode() : getMode() === 'buy' ? 'stay' : 'buy';
+  const list = apartments.filter(x => x === a || offered(x)), i = list.indexOf(a), n = list.length, at = k => list[(i + k + n) % n], ph = a.photos;
   const val = (v, s) => known(v) ? esc(s ?? v) : tbc('tbc');
   box.innerHTML = `<div class="wrap apt">
     <a class="back" href="#apartments">${icon('left')}${esc(t('back'))}</a>
     <div class="apthead"><div><h1 tabindex="-1">${esc(aptName(a))}</h1><p class="loc">${icon('pin')}${known(a.location) ? esc(tr(a.location)) : tbc('locTbc')}</p></div>
-      <div class="badges">${badge(a)}${a.featured ? `<span class="badge star">${esc(t('featured'))}</span>` : ''}</div></div>
+      <div class="badges">${badges(a, m)}</div></div>
     <div class="cols"><section class="gallery" aria-label="${esc(t('photos'))}">
       <div class="stage"><div class="track" tabindex="0" role="group" aria-label="${esc(t('photos'))}">${ph.length ? ph.map((p, k) => `<div class="slide"><button type="button" data-zoom="${k}" aria-label="${esc(t('enlarge'))}: ${esc(tr(p.alt) ?? '')}">${photo(p, '(max-width:1020px) 100vw, 790px', k ? 'loading="lazy"' : '')}</button>${sample(p)}</div>`).join('') : `<div class="slide">${photo()}</div>`}</div>
       ${ph.length > 1 ? `<button type="button" class="arrow prev" data-step="-1" aria-label="${esc(t('prevPhoto'))}">${icon('left')}</button><button type="button" class="arrow next" data-step="1" aria-label="${esc(t('nextPhoto'))}">${icon('right')}</button>` : ''}
@@ -23,6 +27,7 @@ export function apartmentPage(box, a) {
     </section>
     <div class="info">
       <dl class="facts">
+        <div>${icon('hand')}<dt>${esc(t('sleeps'))}</dt><dd>${val(a.guests)}</dd></div>
         <div>${icon('bed')}<dt>${esc(t('bedsLong'))}</dt><dd>${val(a.bedrooms)}</dd></div>
         <div>${icon('bath')}<dt>${esc(t('bathsLong'))}</dt><dd>${val(a.bathrooms)}</dd></div>
         <div>${icon('area')}<dt>${esc(t('areaLong'))}</dt><dd>${val(a.area, a.area + ' m²')}</dd></div>
@@ -33,19 +38,23 @@ export function apartmentPage(box, a) {
       ${a.features.length ? `<h2>${esc(t('extra'))}</h2><ul class="amen">${a.features.map(x => `<li>${icon('check')}${esc(tr(x))}</li>`).join('')}</ul>` : ''}
       <div class="panel" id="apt-form"></div>
     </div>
-    <aside class="buy"><p class="plabel">${esc(t('price'))}</p><p class="price">${known(a.price) ? esc(money(a.price)) : tbc('priceTbc')}</p>
-      <h2>${esc(t('interested'))}</h2><p>${esc(a.status === 'sold' ? t('soldText') : a.status === 'reserved' ? t('reservedText') : t('interestedText', { apt: aptName(a) }))}</p>
-      ${waButton(a)}
-      <a class="btn" href="#${a.id}" data-ask="info">${icon('mail')}${esc(t('moreInfo'))}</a>
-      ${a.status === 'sold' ? '' : `<a class="btn line" href="#${a.id}" data-ask="viewing">${icon('cal')}${esc(t('viewing'))}</a>`}
+    <aside class="buy">
+      ${both ? `<div class="switch" role="group" aria-label="${esc(t('modeLabel'))}">${['stay', 'buy'].map(k => `<button type="button" data-mode="${k}" aria-pressed="${k === m}">${esc(t(k))}</button>`).join('')}</div>` : ''}
+      <p class="plabel">${esc(t(m === 'buy' ? 'price' : 'nightPrice'))}</p><p class="price">${priceHtml(a, m)}</p>
+      <h2>${esc(t(m === 'buy' ? 'buyTitle' : 'stayTitle'))}</h2>
+      ${m === 'stay' ? `${tripFields('side')}<p>${esc(t('stayText'))}</p>` : `<p>${esc(a.status === 'sold' ? t('soldText') : a.status === 'reserved' ? t('reservedText') : t('buyText', { apt: aptName(a) }))}</p>`}
+      ${waButton(a, '', m === 'buy' ? 'info' : 'stay')}
+      ${m === 'stay' ? `<a class="btn line" href="#${a.id}" data-ask="stay">${icon('mail')}${esc(t('askStay'))}</a>` : `<a class="btn line" href="#${a.id}" data-ask="info">${icon('mail')}${esc(t('moreInfo'))}</a>
+      ${a.status === 'sold' ? '' : `<a class="btn line" href="#${a.id}" data-ask="viewing">${icon('cal')}${esc(t('viewing'))}</a>`}`}
       ${waNote()}</aside></div>
     <nav class="pager" aria-label="${esc(t('navApartments'))}"><a href="#${at(-1).id}">${icon('left')}<span><small>${esc(t('prevApt'))}</small>${esc(aptName(at(-1)))}</span></a><a href="#${at(1).id}"><span><small>${esc(t('nextApt'))}</small>${esc(aptName(at(1)))}</span>${icon('right')}</a></nav>
   </div>
   <section class="band sand"><div class="wrap"><h2>${esc(t('more'))}</h2><div class="grid">${[1, 2, 3].filter(k => k < n).map(k => card(at(k))).join('')}</div></div></section>`;
 
-  drawForm($('#apt-form'), 'apt', a.id, 'info');
+  drawForm($('#apt-form'), 'apt', a.id, m === 'buy' ? 'info' : 'stay');
+  page = { a, m };
   $$('[data-ask]', box).forEach(b => b.addEventListener('click', e => {
-    e.preventDefault(); drawForm($('#apt-form'), 'apt', a.id, b.dataset.ask);
+    e.preventDefault(); drawForm($('#apt-form'), 'apt', a.id, b.dataset.ask); document.dispatchEvent(new Event('trip'));
     $('#apt-form').scrollIntoView(); $('#apt-form h2').focus({ preventScroll: true });
   }));
 
@@ -86,7 +95,7 @@ export function initLightbox() {
 export function discoverPage(box) {
   box.innerHTML = `<div class="wrap stories"><h1 tabindex="-1">${esc(t('disPage'))}</h1><p class="lead">${esc(t('disPageText'))}</p>
     ${places.map(p => { const [theme, title, text] = p[getLang()]; return `<article>${placeImg(p, '(max-width:800px) 100vw, 720px')}<div><h2>${esc(title)}</h2><p class="theme">${esc(theme)}</p><p>${esc(text)}</p></div></article>`; }).join('')}
-    <div class="end"><h2>${esc(t('disEnd'))}</h2><div class="row"><a class="btn" href="#apartments">${esc(t('disEndBtn'))}${icon('right')}</a>${waButton()}</div></div></div>`;
+    <div class="end"><h2>${esc(t('disEnd'))}</h2><div class="row"><a class="btn" href="#apartments">${esc(t('disEndBtn'))}${icon('right')}</a>${waButton(null, 'line')}</div></div></div>`;
 }
 
 export function creditsPage(box) {

@@ -18,12 +18,33 @@ export const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)}
 export const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 export const known = v => v !== null && v !== undefined && v !== '';
 
-export function t(key, vars = {}) {
-  let s = texts[lang][key] ?? texts.en[key] ?? english[key] ?? key;
-  if (lang === 'en' && english[key] !== undefined) s = english[key];
-  const all = { n: apartments.length, a: apartments.filter(x => x.status !== 'sold').length, ...vars };
-  return s.replace(/\{(\w)\}|\{apt\}/g, (m, k) => (m === '{apt}' ? all.apt : all[k]) ?? m);
-}
+// Visitors are here to stay or to buy. Texts may have a version per choice: key_stay / key_buy.
+let mode = 'stay';
+try { if (localStorage.getItem('mode') === 'buy') mode = 'buy'; } catch {}
+export const getMode = () => mode;
+export function setMode(m) { mode = m; try { localStorage.setItem('mode', m); } catch {} }
+export const trip = { from: '', to: '', guests: '' };
+export const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
+export const showDate = v => new Date(v + 'T12:00').toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+export const nights = () => (trip.from && trip.to ? Math.round((new Date(trip.to + 'T12:00') - new Date(trip.from + 'T12:00')) / 864e5) : 0);
+export const tripError = () => (trip.from && trip.from < today() ? 'errDate' : trip.from && trip.to && nights() < 1 ? 'errTrip' : '');
+
+// Is this apartment offered for staying or buying? A "not decided yet" (null) still shows.
+export const offered = (a, m = mode) => (m === 'buy' ? a.buy !== false : a.stay === true || (a.stay !== false && a.status !== 'sold'));
+
+const raw = (key, vars = {}) => {
+  const k = texts.en[`${key}_${mode}`] ? `${key}_${mode}` : key;
+  const s = (lang === 'en' ? texts.en[k] ?? english[k] : texts[lang][k] ?? texts.en[k] ?? english[k]) ?? key;
+  const all = { n: apartments.length, ...vars };
+  return s.replace(/\{(\w+)\}/g, (m, v) => all[v] ?? m);
+};
+// t() gives plain text. th() gives HTML, in which a missing host name is marked as a placeholder.
+export const hostName = () => site.host.name ?? raw('hostTbc');
+export const t = (key, vars) => raw(key, { h: hostName(), ...vars });
+export const th = (key, vars) => esc(raw(key, vars)).replace('{h}', () => (site.host.name ? esc(site.host.name) : `<span class="ph">${esc(raw('hostTbc'))}</span>`));
+export const pageName = () => (site.host.name ? t('brand') : t('pageName'));
+export const hostPhoto = () => (site.host.photo ? `<img class="me" src="${esc(site.host.photo)}" alt="${esc(hostName())}">` : `<span class="me">${esc(t('photoTbc'))}</span>`);
+
 // Values in the data files may be plain text or { en, nl }.
 export const tr = v => (known(v) && typeof v === 'object' ? v[lang] ?? v.en : v);
 export const amenity = k => texts[lang].amen[k] ?? k;
@@ -37,17 +58,22 @@ export const photo = (p, sizes, attrs = '') => p
   ? `<img src="${esc(p.src)}" ${p.small ? `srcset="${esc(p.small)} 520w, ${esc(p.src)} 960w" sizes="${sizes}"` : ''} alt="${esc(tr(p.alt) ?? '')}" ${attrs}>`
   : `<div class="nophoto">${icon('home')}${esc(t('noPhoto'))}</div>`;
 
+export const priceOf = (a, m = mode) => (m === 'buy' ? a.price : a.nightPrice);
+export const priceHtml = (a, m = mode) => (known(priceOf(a, m)) ? esc(money(priceOf(a, m))) + (m === 'buy' ? '' : ` <small>${esc(t('perNight'))}</small>`) : tbc(m === 'buy' ? 'priceTbc' : 'nightTbc'));
+export const badges = (a, m = mode) => (m === 'buy' ? badge(a) : '') + (a.featured ? `<span class="badge star">${esc(t('featured'))}</span>` : '');
+export const count = (v, one, many) => `${v} ${t(v === 1 ? one : many)}`;
+
 export function card(a, eager = false) {
-  const spec = (i, v, unit) => `<li>${icon(i)}<b>${known(v) ? esc(v) : '–'}</b><span>${esc(unit)}</span></li>`;
-  return `<article class="card ${a.status === 'sold' ? 'is-sold' : ''}" id="card-${a.id}">
+  const meta = [mode === 'stay' && known(a.guests) && count(a.guests, 'guest1', 'guestN'), known(a.bedrooms) && count(a.bedrooms, 'bed', 'beds'), known(a.bathrooms) && count(a.bathrooms, 'bath', 'baths'), known(a.area) && a.area + ' m²'].filter(Boolean);
+  const sold = mode === 'buy' && a.status === 'sold';
+  return `<article class="card ${sold ? 'is-sold' : ''}" id="card-${a.id}">
   <div class="pic">${photo(a.photos[0], '(max-width:640px) 100vw, (max-width:1020px) 50vw, 390px', `width="960" height="640" ${eager ? '' : 'loading="lazy"'}`)}
-    <div class="badges">${badge(a)}${a.featured ? `<span class="badge star">${esc(t('featured'))}</span>` : ''}</div>${sample(a.photos[0])}</div>
+    <div class="badges">${badges(a)}</div>${sample(a.photos[0])}</div>
   <div class="body">
     <h3>${esc(aptName(a))}</h3>
     <p class="loc">${icon('pin')}${known(a.location) ? esc(tr(a.location)) : tbc('locTbc')}</p>
-    <p class="price">${known(a.price) ? esc(money(a.price)) : tbc('priceTbc')}</p>
-    <ul class="specs">${spec('bed', a.bedrooms, t(a.bedrooms === 1 ? 'bed' : 'beds'))}${spec('bath', a.bathrooms, t(a.bathrooms === 1 ? 'bath' : 'baths'))}${spec('area', known(a.area) ? a.area + ' m²' : null, t('area'))}</ul>
-    <p class="desc">${esc(tr(a.description) ?? t('descTbc'))}</p>
-    <a class="btn wide" href="#${a.id}" aria-label="${esc(t('view'))}: ${esc(aptName(a))}">${esc(t('view'))}${icon('right')}</a>
+    <p class="price">${priceHtml(a)}</p>
+    <p class="meta">${meta.length ? esc(meta.join(' · ')) : tbc('metaTbc')}</p>
+    <a class="btn" href="#${a.id}" aria-label="${esc(t('view'))}: ${esc(aptName(a))}">${esc(t('view'))}${icon('right')}</a>
   </div></article>`;
 }
